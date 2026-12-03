@@ -109,7 +109,7 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
 ```
 .
 ├── README.md
-├── LICENSE                        # CC BY-NC-SA 4.0
+├── LICENSE                        # PolyForm Noncommercial 1.0.0（其他檔案；翻譯作品見 §7）
 ├── .gitignore
 ├── patches/
 │   ├── Yu_Yu_Hakusho_ZH-TW_v1.7.ips
@@ -147,15 +147,19 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
 
 ---
 
-## 7. 翻譯 / 署名 / 授權
+## 7. 授權 / License
 
-| 項目 | |
-|---|---|
-| 翻譯作者 | **Ashley Yan** |
-| 授權 | **CC BY-NC-SA 4.0** |
-| 授權全文 | <https://creativecommons.org/licenses/by-nc-sa/4.0/> |
+- **翻譯文字、中文字型（glyph）、65c816 動態字型引擎、IPS 補丁及工具**：
+  作者 **Ashley Yan**，授權 **CC BY-NC-SA 4.0**
+  （<https://creativecommons.org/licenses/by-nc-sa/4.0/>）
+  - CC = Creative Commons 授權；BY = 需要署名；NC = 不可商用；SA = 相同方式共享
+- **本 repo 內其他檔案**：PolyForm Noncommercial License 1.0.0（見 `LICENSE`）
 
-> **CC** = 授權　**BY** = 要署名　**NC** = 非商用　**SA** = 相同方式共享
+遊戲本體《幽遊白書》版權屬原版權方（NAMCO / TOSE / 集英社），
+本翻譯與其無任何關聯，亦無任何官方認可。
 
-本 repo 嘅 IPS 補丁、README、工具腳本均以 CC BY-NC-SA 4.0 授權釋出。
-《幽遊白書》原作版權屬原作者及 NAMCO / TOSE 所有，此 repo **不含任何原版 ROM 資料**。
+## 8. Credits
+
+- 原作：NAMCO / TOSE — *幽遊白書*(1994, Super Famicom)
+- 中文翻譯 / 字型 / 補丁：**Ashley Yan**
+- 技術：標準 IPS 補丁格式 + 65c816 動態中文字型引擎
