@@ -71,7 +71,7 @@
 
 ## 3. 打補丁方法
 
-### 玩法 A：內附 Python 工具（推薦，跨平台）
+### 玩法 A：內附 Python 工具（跨平台）
 
 需要 Python 3（Windows / macOS / Linux 都得）。
 
@@ -93,7 +93,33 @@ python patches/ips_tool.py info  patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 睇補
 python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢查格式
 ```
 
-### 玩法 B：通用 IPS 工具
+### 玩法 B：Rom Patcher JS（網頁版 —— 最簡單，唔使裝任何嘢）⭐ 推薦
+
+1. 開 <https://www.romhacking.net/patch/>
+2. 撳上方 **「Apply Patch / 執行補丁」** 分頁
+3. **ROM 欄**揀你嘅乾淨日版 `.sfc`（2,097,152 bytes，CRC32 `ec96d517`）
+4. **Patch 欄**揀下載咗嘅 `.ips`
+5. 撳 **「Apply patch / 執行補丁」**，再撳輸出連結下載
+6. 完！
+
+> ✅ **本 repo 嘅三隻 IPS 已實測**：用 Rom Patcher.js 官方模組（v20250430）套落原版 ROM，
+> 輸出全部自動擴容到 **4,194,304 bytes（4 MB）**，SHA-256 同 `ips_tool.py` 產出**完全一致**。
+>
+> | 語言 | Rom Patcher.js 輸出 CRC32 | SHA-256 |
+> |---|---|---|
+> | TW v1.7 | `2974d781` | `bdf46981a722d22e920038ea7f645314c22d3c4b7cd3cea59c13e29ab58834f3` |
+> | CN v1.0 | `4e61796a` | `0d2a171f7a0fa2d058381ddec94c7673eddbad099096fa13b25f27e0e5419ff2` |
+> | HK v1.1 | `fee86ef5` | `a17098c5c7807d41296271cdd885be2912dfeb8e102f93d6727d7cb416cfd150` |
+>
+> 下載後可以核對：
+> ```bash
+> python3 patches/ips_tool.py verify yuyu_hakusho_tw.sfc
+> ```
+>
+> ⚠️ 網頁版 Rom Patcher.js 會自動擴容（輸出 ROM 比原版大係正常嘅）。
+> 如果你用緊**舊版** Rom Patcher.js 唔識擴容，輸出會被切走字型區 → 改用 `ips_tool.py` 或 Flips。
+
+### 玩法 C：通用 IPS 工具
 
 任何支援「絕對 offset + 自動擴容」嘅 IPS 工具都得，例如
 [Flips](https://github.com/Alcaro/Flips)、[Lunar IPS]、Mednafen、mGBA。
