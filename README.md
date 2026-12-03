@@ -44,7 +44,7 @@
 
 | 語言 | CRC32 | SHA-256 |
 |---|---|---|
-| TW v1.7 | `037d3387` | `d65b8c69e41aa7957afe12c3dfe29d3435343b9ccde1dd10018eb88ad18fff9a` |
+| TW v1.7 | `2974d781` | `bdf46981a722d22e920038ea7f645314c22d3c4b7cd3cea59c13e29ab58834f3` |
 | CN v1.0 | `4e61796a` | `0d2a171f7a0fa2d058381ddec94c7673eddbad099096fa13b25f27e0e5419ff2` |
 | HK v1.1 | `fee86ef5` | `a17098c5c7807d41296271cdd885be2912dfeb8e102f93d6727d7cb416cfd150` |
 
@@ -133,7 +133,8 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
   寫入 SNES VRAM（16×16 中文 = 4 tiles，2bpp planar）
 - **字型 blob**：file `0x230000–0x23FFFF`，每語言約 28 KB 點陣資料
 - **引擎 code**：file `0x200000–0x21FFFF`
-- 繁中版本翻譯範圍最大（TW v1.7 涵蓋最多字串）
+- 三語在原版區（`0x000000–0x1FFFFF`）嘅改動範圍一致（`0x0025DC–0x067F83`），
+  改動 bytes：CN 18,305 / HK 18,023 / TW 16,361
 
 ---
 
