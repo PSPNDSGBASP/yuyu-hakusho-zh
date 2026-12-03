@@ -1,0 +1,40 @@
+IPS 補丁格式說明（《幽遊白書 特別編》漢化）
+
+1. 檔案結構
+   - 開頭 5 bytes：ASCII "PATCH"
+   - 之後係一串 record
+   - 結尾 3 bytes：ASCII "EOF"
+
+2. 每個 record
+   - 3 bytes：offset，24-bit big-endian，係目標 ROM 嘅「絕對檔案位置」
+     （唔係相對 delta，唔係 SNES 記憶體位址）
+   - 2 bytes：length，big-endian
+   - length > 0 ：跟住 length bytes 嘅 data
+   - length == 0：RLE record，跟住 2 bytes count（big-endian）+ 1 byte value，
+     即係連續 count 個 value（單一 run）
+
+3. 重要：要先擴容
+   呢啲補丁會寫入原版 ROM 冇嘅 LoROM bank（bank $20 以上放中文字型同
+   65c816 動態字型引擎），所以唔可以直接打落原版 cartridge image。
+   必須先將 ROM 用 0 補到補丁需要嘅大小，再套 IPS：
+
+       乾淨原版 ROM (2 MB)  ->  + 0 補到 4 MB  ->  IPS  ->  漢化 ROM (4 MB)
+
+   patches/ips_tool.py 已經幫你自動做齊，唔使手動擴容
+   （佢會計最高 offset，再向上取整到 2 的冪 → 4,194,304 bytes）。
+
+   ⚠️ 唔好亂用舊版 Rom Patcher JS：佢唔識擴容，會輸出被切走字型區嘅
+      1 MB ROM。用 ips_tool.py、Flips，或者新版 Rom Patcher.js。
+
+4. 三隻補丁嘅結構（v1.6 / v1.6 / v1.8 相同引擎）
+   - 原版 2 MB 區內寫入 ~58 個 record（約 1.1 KB）：鉤子、字串表、字型引擎入口
+   - 擴容區 0x200000-0x23FFFB：262,140 bytes = 中文字型 blob + 引擎 code
+   - 0x23FFFC-0x3FFFFF：RLE 0x00 補白
+   - 總 records 91-92，RLE 29
+
+5. 用法
+   python3 ips_tool.py apply "原版.sfc" patches/Yu_Yu_Hakusho_Tokubetsu_Hen_ZH-TW_v1.6.ips out.sfc
+   python3 ips_tool.py info  patches/Yu_Yu_Hakusho_Tokubetsu_Hen_ZH-TW_v1.6.ips
+   python3 ips_tool.py verify out.sfc
+
+   想用 Flips / Lunar IPS / Rom Patcher JS 都得，但記得先擴容到 4 MB。

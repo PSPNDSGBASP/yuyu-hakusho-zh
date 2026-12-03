@@ -1,0 +1,9 @@
+《幽遊白書》(Yuu Yuu Hakusho, SNES) 中文漢化
+
+翻譯文字 / 中文字型 / 65c816 動態字型引擎 / IPS 補丁 / 工具：
+Ashley Yan
+
+授權：CC BY-NC-SA 4.0
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+（CC = 授權 / BY = 要署名 / NC = 非商用 / SA = 相同方式共享）
