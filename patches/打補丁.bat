@@ -20,9 +20,9 @@ echo     3 = 粵語香港 (ZH-HK)
 echo     0 = 取消
 echo.
 set /p choice=  選擇：
-if "%choice%"=="1" set PATCH=Yu_Yu_Hakusho_ZH-TW_v1.7.ips&set OUT=yuyu_hakusho_tw.sfc
-if "%choice%"=="2" set PATCH=Yu_Yu_Hakusho_ZH-CN_v1.0.ips&set OUT=yuyu_hakusho_cn.sfc
-if "%choice%"=="3" set PATCH=Yu_Yu_Hakusho_ZH-HK_v1.0.ips&set OUT=yuyu_hakusho_hk.sfc
+if "%choice%"=="1" set PATCH=Yu_Yu_Hakusho_ZH-TW_v2.1.ips&set OUT=yuyu_hakusho_tw.sfc
+if "%choice%"=="2" set PATCH=Yu_Yu_Hakusho_ZH-CN_v1.3.ips&set OUT=yuyu_hakusho_cn.sfc
+if "%choice%"=="3" set PATCH=Yu_Yu_Hakusho_ZH-HK_v1.4.ips&set OUT=yuyu_hakusho_hk.sfc
 if "%choice%"=="0" exit /b 0
 if not exist "%PATCH%" (
   echo.

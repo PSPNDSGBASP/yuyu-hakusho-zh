@@ -5,6 +5,8 @@
 漫畫《幽遊白書》改編嘅橫版動作 RPG。呢個 repo 提供
 **繁體中文 / 简体中文 / 粵語（香港）** 三套中文漢化 IPS 補丁。
 
+> 📦 **最新版本：v1.1（TW v2.1 / CN v1.3 / HK v1.4）** — 更新譯文同字型。
+
 > ⚠️ **本 repo 不包含任何 ROM 資料。** 你需要自己擁有正版日版卡帶，
 > 再用呢度嘅 IPS 補丁自己打 patch。
 
@@ -14,16 +16,16 @@
 
 | 語言 | 補丁檔 | 版本 | 大小 | SHA-256 |
 |---|---|---|---|---|
-| 繁體中文（台港） | `Yu_Yu_Hakusho_ZH-TW_v1.7.ips` | v1.7 | 91,626 B | `de53f5368a24bcc8b9113245a7104ba8cd171ba56d598aebe04c336188f439e3` |
-| 简体中文 | `Yu_Yu_Hakusho_ZH-CN_v1.0.ips` | v1.0 | 94,778 B | `8ba4f04acde495f56be0b9e2389b443700dd7558f6c3c6184eacb96dbb330861` |
-| 粵語（香港） | `Yu_Yu_Hakusho_ZH-HK_v1.1.ips` | v1.1 | 93,223 B | `6d2785654099822acc2df8a97ce5d963bd3054b8ec9b10f3d2f931f2ba30d512` |
+| 繁體中文（台港） | `Yu_Yu_Hakusho_ZH-TW_v2.1.ips` | v2.1 | 95,229 B | `55b06bd115d71abe1299ee7020887d5f83b63667a767ce2fb5796cc570d9c9b4` |
+| 简体中文 | `Yu_Yu_Hakusho_ZH-CN_v1.3.ips` | v1.3 | 94,679 B | `21b35f2260988cdc61e436928af21cca28943fa46e3e5cffdcd4cd03d64bd499` |
+| 粵語（香港） | `Yu_Yu_Hakusho_ZH-HK_v1.4.ips` | v1.4 | 92,942 B | `c20616e041acd3c78f31ba20b8169c9e5a0e9afa46b9dd32511013a8d6307d80` |
 
 三個補丁都係標準 IPS 格式（`PATCH` … `EOF`），offset 係 **絕對檔案位置**。
 
-| | TW v1.7 | CN v1.0 | HK v1.1 |
+| | TW v2.1 | CN v1.3 | HK v1.4 |
 |---|---|---|---|
-| records | 85（0 條 RLE） | 111（0 條 RLE） | 107（0 條 RLE） |
-| 寫入 bytes | 91,193 | 94,215 | 92,680 |
+| records | 114（0 條 RLE） | 119（0 條 RLE） | 111（0 條 RLE） |
+| 寫入 bytes | 94,651 | 94,076 | 92,379 |
 | 最高 offset | `0x400000` | `0x400000` | `0x400000` |
 
 ### ⚠️ 一定要由 2 MB 擴容到 4 MB
@@ -44,9 +46,9 @@
 
 | 語言 | CRC32 | SHA-256 |
 |---|---|---|
-| TW v1.7 | `2974d781` | `bdf46981a722d22e920038ea7f645314c22d3c4b7cd3cea59c13e29ab58834f3` |
-| CN v1.0 | `4e61796a` | `0d2a171f7a0fa2d058381ddec94c7673eddbad099096fa13b25f27e0e5419ff2` |
-| HK v1.1 | `fee86ef5` | `a17098c5c7807d41296271cdd885be2912dfeb8e102f93d6727d7cb416cfd150` |
+| TW v2.1 | `5693410e` | `fb192e4fd6b9de1809acf8e3bb7eb41646d053ebfbea3d4f52a5c6bc77700446` |
+| CN v1.3 | `cfba1daa` | `e6a78dbfa99799611db8ee8ef3455bd9bd0214b33b96ccc97c7c7884c8749870` |
+| HK v1.4 | `ba75b8c0` | `b06153cfa686c72ab19f3e60fe1bb4227581f8e42379fa8679fef2d3f2bf74aa` |
 
 ---
 
@@ -80,7 +82,7 @@
 cp /path/to/original.sfc .
 
 # 套用（Windows 用 py -3，macOS/Linux 用 python3）
-python patches/ips_tool.py apply original.sfc patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips yuyu_hakusho_tw.sfc
+python patches/ips_tool.py apply original.sfc patches/Yu_Yu_Hakusho_ZH-TW_v2.1.ips yuyu_hakusho_tw.sfc
 ```
 
 出嚟嘅 `yuyu_hakusho_tw.sfc` 就係 4 MB 漢化 ROM。
@@ -89,8 +91,8 @@ python patches/ips_tool.py apply original.sfc patches/Yu_Yu_Hakusho_ZH-TW_v1.7.i
 其他指令：
 
 ```bash
-python patches/ips_tool.py info  patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 睇補丁內容
-python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢查格式
+python patches/ips_tool.py info  patches/Yu_Yu_Hakusho_ZH-TW_v2.1.ips   # 睇補丁內容
+python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v2.1.ips   # 檢查格式
 ```
 
 ### 玩法 B：Rom Patcher JS（網頁版 —— 最簡單，唔使裝任何嘢）⭐ 推薦
@@ -107,9 +109,9 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
 >
 > | 語言 | Rom Patcher.js 輸出 CRC32 | SHA-256 |
 > |---|---|---|
-> | TW v1.7 | `2974d781` | `bdf46981a722d22e920038ea7f645314c22d3c4b7cd3cea59c13e29ab58834f3` |
-> | CN v1.0 | `4e61796a` | `0d2a171f7a0fa2d058381ddec94c7673eddbad099096fa13b25f27e0e5419ff2` |
-> | HK v1.1 | `fee86ef5` | `a17098c5c7807d41296271cdd885be2912dfeb8e102f93d6727d7cb416cfd150` |
+> | TW v2.1 | `5693410e` | `fb192e4fd6b9de1809acf8e3bb7eb41646d053ebfbea3d4f52a5c6bc77700446` |
+> | CN v1.3 | `cfba1daa` | `e6a78dbfa99799611db8ee8ef3455bd9bd0214b33b96ccc97c7c7884c8749870` |
+> | HK v1.4 | `ba75b8c0` | `b06153cfa686c72ab19f3e60fe1bb4227581f8e42379fa8679fef2d3f2bf74aa` |
 >
 > 下載後可以核對：
 > ```bash
@@ -138,9 +140,9 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
 ├── LICENSE                        # PolyForm Noncommercial 1.0.0（其他檔案；翻譯作品見 §7）
 ├── .gitignore
 ├── patches/
-│   ├── Yu_Yu_Hakusho_ZH-TW_v1.7.ips
-│   ├── Yu_Yu_Hakusho_ZH-CN_v1.0.ips
-│   ├── Yu_Yu_Hakusho_ZH-HK_v1.1.ips
+│   ├── Yu_Yu_Hakusho_ZH-TW_v2.1.ips
+│   ├── Yu_Yu_Hakusho_ZH-CN_v1.3.ips
+│   ├── Yu_Yu_Hakusho_ZH-HK_v1.4.ips
 │   ├── ips_tool.py                # apply / info / verify
 │   ├── 打補丁.bat                  # Windows 一鍵打補丁
 │   └── IPS格式說明.txt
@@ -160,7 +162,7 @@ python patches/ips_tool.py verify patches/Yu_Yu_Hakusho_ZH-TW_v1.7.ips   # 檢�
 - **字型 blob**：file `0x230000–0x23FFFF`，每語言約 28 KB 點陣資料
 - **引擎 code**：file `0x200000–0x21FFFF`
 - 三語在原版區（`0x000000–0x1FFFFF`）嘅改動範圍一致（`0x0025DC–0x067F83`），
-  改動 bytes：CN 18,305 / HK 18,023 / TW 16,361
+  改動 bytes：CN 18,634 / HK 18,331 / TW 18,681
 
 ---
 
